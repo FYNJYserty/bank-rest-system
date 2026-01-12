@@ -1,0 +1,60 @@
+/* Styles for cards and transfer pages */
+.controls {
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+#cardsTable {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:8px;
+}
+
+#cardsTable th,
+#cardsTable td {
+    border:1px solid #e3e8ef;
+    padding:8px;
+    text-align:left;
+}
+
+.pagination {
+    margin-top:12px;
+}
+
+.pagination button {
+    margin-right:6px;
+}
+
+.modal {
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,0.3);
+}
+
+.modal.hidden {
+    display:none;
+}
+
+.modal-content {
+    background:#fff;
+    padding:18px;
+    border-radius:6px;
+    width:100%;
+    max-width:480px;
+}
+
+.actions {
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+}
+
+.note {
+    color:#b00020;
+    margin-top:8px;
+}

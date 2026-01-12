@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Карты</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/auth.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/cards.css}">
+</head>
+<body class="cards-page">
+<div class="container">
+    <h1>Мои карты</h1>
+    <div class="top-links">
+        <a class="btn-secondary" th:href="@{/}">Главная</a>
+    </div>
+
+    <div class="controls">
+        <input id="filterInput" placeholder="Фильтр по номеру или валюте" />
+        <select id="pageSize">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+        </select>
+        <a class="btn-primary" th:href="@{/cards/create}">Создать карту</a>
+    </div>
+
+    <div id="message" role="status"></div>
+
+    <table id="cardsTable">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Номер</th>
+            <th>Баланс</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="card : ${cards}">
+            <td th:text="${card.id}">1</td>
+            <td th:text="${card.cardNumber}">**** **** **** 1234</td>
+            <td th:text="${#numbers.formatDecimal(card.balance, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+            <td th:text="${card.status}">ACTIVE</td>
+            <td>
+                <a th:href="@{'/cards/edit/' + ${card.id}}" class="btn-secondary">Редактировать</a>
+                <a th:href="@{'/cards/block/' + ${card.id}}" class="btn-danger">Заблокировать</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div id="pagination" class="pagination"></div>
+
+    <div id="cardFormWrapper" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="formTitle">Создать карту</h2>
+            <form id="cardForm">
+                <input type="hidden" id="cardId">
+                <label>Номер карты
+                    <input id="cardNumber" name="number" required />
+                </label>
+                <label>Баланс
+                    <input id="cardBalance" name="balance" type="number" step="0.01" required />
+                </label>
+                <label>Валюта
+                    <input id="cardCurrency" name="currency" required />
+                </label>
+                <div class="actions">
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                    <button type="button" id="btnCancel">Отмена</button>
+                </div>
+            </form>
+            <div id="formError" class="note"></div>
+        </div>
+    </div>
+
+</div>
+<script src="/js/cards.js"></script>
+</body>
+</html>

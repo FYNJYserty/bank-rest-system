@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Перевод между картами</title>
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/cards.css">
+</head>
+<body class="transfer-page">
+<div class="container">
+    <h1>Перевод между своими картами</h1>
+    <div class="top-links">
+        <a class="btn-secondary" th:href="@{/}">Главная</a>
+    </div>
+
+    <div id="message" role="status"></div>
+
+    <form id="transferForm">
+        <label>С карты
+            <select id="fromCard" required></select>
+        </label>
+
+        <label>На карту
+            <select id="toCard" required></select>
+        </label>
+
+        <label>Сумма
+            <input id="amount" name="amount" type="number" step="0.01" required />
+        </label>
+
+        <div class="actions">
+            <button type="submit" class="btn-primary">Перевести</button>
+            <a th:href="@{/cards}">Назад к картам</a>
+        </div>
+    </form>
+    <div id="transferError" class="note"></div>
+</div>
+<script src="/js/transfer.js"></script>
+</body>
+</html>

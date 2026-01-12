@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Вход</title>
+        <link rel="stylesheet" href="/css/auth.css">
+    </head>
+    <body class="login-page">
+        <div class="container">
+            <h1>Вход в систему</h1>
+            <div th:if="${param.error}" style="color: red; margin-bottom: 1rem;">
+                Неверное имя пользователя или пароль
+            </div>
+            <form method="post" th:action="@{/login}">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <label for="username">Имя пользователя</label>
+                <input id="username" name="username" type="text" required autofocus />
+
+                <label for="password">Пароль</label>
+                <input id="password" name="password" type="password" required />
+
+                <div class="actions">
+                    <button class="btn-primary" type="submit">Войти</button>
+                    <a th:href="@{/regist}">Регистрация</a>
+                </div>
+            </form>
+            <p class="note">Если вход не проходит, проверьте логин и пароль.</p>
+            <p class="note">Тестовые пользователи: admin/admin123, ivan/user123, maria/maria123</p>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,138 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1767872157299-2
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: balance
+            newDataType: DOUBLE
+            tableName: card
+  - changeSet:
+      id: 1767872157299-3
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: card_number_encrypted
+            newDataType: VARCHAR(255)
+            tableName: card
+  - changeSet:
+      id: 1767872157299-4
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - dropNotNullConstraint:
+            columnDataType: varchar(255)
+            columnName: card_number_encrypted
+            tableName: card
+  - changeSet:
+      id: 1767872157299-6
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: expiry_date
+            newDataType: DATETIME
+            tableName: card
+  - changeSet:
+      id: 1767872157299-9
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: from_card_id
+            newDataType: BIGINT
+            tableName: transaction
+  - changeSet:
+      id: 1767872157299-11
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: id
+            newDataType: BIGINT
+            tableName: card
+  - changeSet:
+      id: 1767872157299-13
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: id
+            newDataType: BIGINT
+            tableName: users
+  - changeSet:
+      id: 1767872157299-14
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - dropNotNullConstraint:
+            columnDataType: varchar(255)
+            columnName: password_hash
+            tableName: users
+  - changeSet:
+      id: 1767872157299-15
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: role
+            newDataType: VARCHAR(255)
+            tableName: users
+  - changeSet:
+      id: 1767872157299-16
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - dropNotNullConstraint:
+            columnDataType: varchar(255)
+            columnName: role
+            tableName: users
+  - changeSet:
+      id: 1767872157299-17
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: status
+            newDataType: VARCHAR(255)
+            tableName: card
+  - changeSet:
+      id: 1767872157299-18
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addDefaultValue:
+            columnDataType: varchar(20)
+            columnName: status
+            defaultValue: COMPLETED
+            tableName: transaction
+  - changeSet:
+      id: 1767872157299-20
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: to_card_id
+            newDataType: BIGINT
+            tableName: transaction
+  - changeSet:
+      id: 1767872157299-22
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: user_id
+            newDataType: BIGINT
+            tableName: card
+  - changeSet:
+      id: 1767872157299-24
+      author: fynjy
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - dropNotNullConstraint:
+            columnDataType: varchar(255)
+            columnName: username
+            tableName: users
+

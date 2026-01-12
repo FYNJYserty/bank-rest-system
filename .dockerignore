@@ -1,0 +1,13 @@
+target/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+DOCKER_SETUP.md
+# Не игнорируем .mvn/ - он нужен для Maven wrapper

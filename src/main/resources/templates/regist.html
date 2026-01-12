@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Регистрация</title>
+        <link rel="stylesheet" href="/css/auth.css">
+    </head>
+    <body class="regist-page">
+        <div class="container">
+            <h1>Создать аккаунт</h1>
+            <form method="post" th:action="@{/regist}" th:object="${user}">
+                <label for="username">Имя пользователя</label>
+                <input id="username" name="username" type="text" th:field="*{username}" required />
+
+                <label for="password">Пароль</label>
+                <input id="password" name="password" type="password" th:field="*{password}" required />
+
+                <label for="firstname">Имя</label>
+                <input id="firstname" name="firstname" type="text" th:field="*{firstName}" required />
+
+                <label for="lastname">Фамилия</label>
+                <input id="lastname" name="lastname" type="text" th:field="*{lastName}" required />
+
+                <div class="actions">
+                    <button class="btn-primary" type="submit">Зарегистрироваться</button>
+                    <a th:href="@{/login}">У меня есть аккаунт</a>
+                </div>
+            </form>
+            <p class="note">Пароль должен быть не менее 6 символов.</p>
+        </div>
+    </body>
+</html>

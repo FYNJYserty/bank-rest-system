@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>История транзакций</title>
+    <link rel="stylesheet" type="text/css" href="/css/auth.css">
+    <link rel="stylesheet" type="text/css" href="/css/cards.css">
+    <style>
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .transaction-table th,
+        .transaction-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .transaction-table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .transaction-table tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body class="transactions-page">
+<div class="container">
+    <h1>История транзакций</h1>
+    <div class="top-links">
+        <a class="btn-secondary" href="/">Главная</a>
+        <a class="btn-secondary" href="/cards">Карты</a>
+    </div>
+
+    <div id="message" role="status"></div>
+
+    <div class="filters">
+        <select id="transactionFilter">
+            <option value="">Все транзакции</option>
+            <option value="completed">Завершённые</option>
+            <option value="failed">Не успешные</option>
+        </select>
+    </div>
+
+    <table class="transaction-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>С карты</th>
+            <th>На карту</th>
+            <th>Сумма</th>
+            <th>Дата</th>
+            <th>Статус</th>
+        </tr>
+        </thead>
+        <tbody id="transactionsList">
+        </tbody>
+    </table>
+
+    <div id="pagination" class="pagination"></div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        loadTransactions();
+        
+        const filter = document.getElementById('transactionFilter');
+        if (filter) {
+            filter.addEventListener('change', loadTransactions);
+        }
+    });
+
+    function loadTransactions() {
+        fetch('/api/user/transactions')
+            .then(response => response.json())
+            .then(transactions => {
+                displayTransactions(transactions);
+            })
+            .catch(error => {
+                console.error('Error loading transactions:', error);
+                document.getElementById('transactionsList').innerHTML = 
+                    '<tr><td colspan="6">Error loading transactions</td></tr>';
+            });
+    }
+
+    function displayTransactions(transactions) {
+        const tbody = document.getElementById('transactionsList');
+        const filter = document.getElementById('transactionFilter').value;
+        
+        let filtered = transactions;
+        if (filter) {
+            filtered = transactions.filter(t => t.status.toLowerCase() === filter);
+        }
+        
+        tbody.innerHTML = '';
+        
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6">No transactions found</td></tr>';
+            return;
+        }
+        
+        filtered.forEach(transaction => {
+            const row = document.createElement('tr');
+            const date = new Date(transaction.timestamp).toLocaleString();
+            row.innerHTML = `
+                <td>${transaction.id}</td>
+                <td>${transaction.fromCard.cardNumber}</td>
+                <td>${transaction.toCard.cardNumber}</td>
+                <td>${transaction.amount.toFixed(2)}</td>
+                <td>${date}</td>
+                <td>${transaction.status}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+</script>
+</body>
+</html>

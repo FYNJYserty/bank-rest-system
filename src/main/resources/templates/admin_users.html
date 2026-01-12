@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Пользователи — Админ</title>
+        <link rel="stylesheet" th:href="@{/css/auth.css}">
+    </head>
+    <body>
+        <div class="container">
+            <h1>Пользователи</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Логин</th>
+                        <th>Имя</th>
+                        <th>Фамилия</th>
+                        <th>Роль</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}">1</td>
+                        <td th:text="${user.username}">login</td>
+                        <td th:text="${user.firstName}">First</td>
+                        <td th:text="${user.lastName}">Last</td>
+                        <td th:text="${user.role}">ROLE</td>
+                        <td>
+                            <form th:action="@{'/admin/users/delete/' + ${user.id}}" method="post" style="display:inline">
+                                <button type="submit" class="btn-danger">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top:1rem">
+                <a th:href="@{/}" class="btn-secondary">Назад</a>
+            </div>
+        </div>
+    </body>
+</html>
